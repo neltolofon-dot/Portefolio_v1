@@ -12,7 +12,7 @@ Portfolio personnel présentant mon profil de développeur frontend et d'analyst
 - Thèmes clair et sombre avec mémorisation du choix
 - Navigation responsive sur mobile et ordinateur
 - Animations au défilement et micro-interactions
-- Formulaire de contact avec validation côté interface
+- Formulaire de contact qui prépare un brouillon dans la messagerie locale, sans serveur ni envoi automatique
 
 ## Technologies utilisées
 
