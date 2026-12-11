@@ -217,52 +217,28 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') hideModal();
 });
 
-// === TOAST NOTIFICATION LOGIC ===
-const toastContainer = document.getElementById('toast-container');
+// === CONTACT FORM ===
 const contactForm = document.getElementById('contact-form');
+const contactSubmit = document.getElementById('contact-submit');
+const contactStatus = document.getElementById('contact-status');
 
-function showToast(message, type = 'success') {
-    const toast = document.createElement('div');
-    
-    const icon = type === 'success' ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-exclamation-circle"></i>';
-    const colorClass = type === 'success' ? 'bg-slate-900 text-white dark:bg-white dark:text-black' : 'bg-red-500 text-white';
+contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = document.getElementById('contact-name').value.trim();
+    const email = document.getElementById('contact-email').value.trim();
+    const message = document.getElementById('contact-message').value.trim();
 
-    toast.className = `flex items-center gap-3 px-6 py-4 rounded-xl shadow-2xl font-medium text-sm toast-enter toast-enter-active ${colorClass}`;
-    toast.innerHTML = `${icon} <span>${message}</span>`;
+    if (!name || !email || !message) {
+        contactStatus.textContent = 'Merci de renseigner les trois champs.';
+        return;
+    }
 
-    toastContainer.appendChild(toast);
-
-    setTimeout(() => {
-        toast.classList.remove('toast-enter-active');
-        toast.classList.add('toast-exit-active');
-        setTimeout(() => {
-            toast.remove();
-        }, 300);
-    }, 3000);
-}
-
-contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const btn = e.target.querySelector('button');
-    const originalText = btn.innerHTML;
-    
-    btn.innerHTML = '<i class="fas fa-circle-notch animate-spin"></i> Envoi...';
-    btn.disabled = true;
-
-    setTimeout(() => {
-        const fields = e.target.querySelectorAll('input, textarea');
-        const name = fields[0]?.value || '';
-        const email = fields[1]?.value || '';
-        const message = fields[2]?.value || '';
-        const subject = encodeURIComponent(`Nouveau contact portfolio - ${name}`);
-        const body = encodeURIComponent(`Nom: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-        window.location.href = `mailto:tolofonnelkael@gmail.com?subject=${subject}&body=${body}`;
-        showToast('Votre message est pret dans votre application email.');
-        e.target.reset();
-        btn.innerHTML = originalText;
-        btn.disabled = false;
-    }, 1500);
+    const subject = encodeURIComponent(`Nouveau contact portfolio - ${name}`);
+    const body = encodeURIComponent(`Nom : ${name}\nE-mail : ${email}\n\n${message}`);
+    contactStatus.textContent = 'Si la messagerie ne s’ouvre pas, utilisez le lien e-mail ou WhatsApp. Votre texte est conservé.';
+    window.location.href = `mailto:tolofonnelkael@gmail.com?subject=${subject}&body=${body}`;
 });
+contactSubmit.disabled = false;
 
 // === SCROLL REVEAL ANIMATION [MODERN] ===
 const observerOptions = {

@@ -85,7 +85,6 @@
     </div>
 
     <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Background Elements -->
     <div class="fixed inset-0 z-0 bg-grid-pattern pointer-events-none"></div>
@@ -734,21 +733,24 @@
 
                 <div class="bg-white dark:bg-surface p-8 rounded-3xl shadow-xl border border-slate-200 dark:border-white/10 reveal-on-scroll delay-300">
                     <form class="space-y-6" id="contact-form">
+                        <p class="text-sm text-slate-600 dark:text-slate-300">Ce formulaire prépare un brouillon dans votre application de messagerie. Vous devrez l’envoyer vous-même.</p>
                         <div>
-                            <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Nom</label>
-                            <input type="text" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all dark:text-white hoverable magnetic-btn" placeholder="Votre nom" required>
+                            <label for="contact-name" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Nom</label>
+                            <input id="contact-name" type="text" autocomplete="name" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all dark:text-white hoverable magnetic-btn" placeholder="Votre nom" required>
                         </div>
                         <div>
-                            <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Email</label>
-                            <input type="email" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all dark:text-white hoverable magnetic-btn" placeholder="email@exemple.com" required>
+                            <label for="contact-email" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Email</label>
+                            <input id="contact-email" type="email" autocomplete="email" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all dark:text-white hoverable magnetic-btn" placeholder="email@exemple.com" required>
                         </div>
                         <div>
-                            <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Message</label>
-                            <textarea rows="4" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all dark:text-white hoverable magnetic-btn" placeholder="Parlez-moi de votre projet..." required></textarea>
+                            <label for="contact-message" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Message</label>
+                            <textarea id="contact-message" rows="4" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all dark:text-white hoverable magnetic-btn" placeholder="Parlez-moi de votre projet..." required></textarea>
                         </div>
-                        <button type="submit" class="w-full py-4 bg-slate-900 dark:bg-white text-white dark:text-black rounded-xl font-bold text-lg hover:scale-[1.02] transition-transform shadow-lg hoverable magnetic-btn focus:outline-none">
-                            Envoyer le message
+                        <button id="contact-submit" type="submit" disabled class="w-full py-4 bg-slate-900 dark:bg-white text-white dark:text-black rounded-xl font-bold text-lg hover:scale-[1.02] transition-transform shadow-lg hoverable magnetic-btn focus:outline-none">
+                            Ouvrir ma messagerie
                         </button>
+                        <p id="contact-status" role="status" class="text-sm text-slate-600 dark:text-slate-300"></p>
+                        <noscript><p class="text-sm">Sans JavaScript, utilisez l’adresse e-mail ou le lien WhatsApp à côté du formulaire.</p></noscript>
                     </form>
                 </div>
             </div>
